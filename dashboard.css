@@ -1,87 +1,23 @@
-/* ==============================
-   dashboard.css
-   Faculty Dashboard UI
-   Palette: #A0D2EB, #E5EAF5, #D0BDF4, #8458B3, #494D5F
-============================== */
-
-body {
-  font-family: "Segoe UI", Arial, sans-serif;
-  background: #E5EAF5;
-  margin: 0;
-  padding: 0;
-  color: #494D5F;
+/* dashboard.css */
+.stats { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; }
+.stat {
+  flex: 1 1 200px; padding: 18px 22px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md);
 }
+.stat-num { display: block; font-family: var(--font-display); font-size: 40px; font-weight: 700; line-height: 1.1; }
+.stat-label { color: var(--ink-2); font-size: 15px; }
 
-/* Page Header */
-h1 {
-  text-align: center;
-  background: #8458B3;
-  color: white;
-  margin: 0;
-  padding: 20px;
-  font-size: 28px;
-  box-shadow: 0 4px 8px rgba(73, 77, 95, 0.2);
+.actions { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
+.action {
+  display: block; padding: 28px; text-decoration: none; color: var(--ink);
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r-lg);
+  transition: border-color .15s, transform .15s;
 }
+.action:hover { border-color: var(--accent); transform: translateY(-2px); }
+.action h2 { font-size: 24px; margin-bottom: 6px; }
+.action p { color: var(--ink-2); max-width: 36ch; }
+.action-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.action-primary p { color: #E6DEFF; }
+.action-primary:hover { background: var(--accent-d); border-color: var(--accent-d); }
 
-/* Welcome Message */
-p {
-  text-align: center;
-  font-size: 16px;
-  margin: 20px 0;
-}
-
-/* Dashboard Menu */
-ul {
-  list-style: none;
-  padding: 0;
-  margin: 30px auto;
-  max-width: 500px;
-  display: flex;
-  justify-content: center;
-  gap: 25px;
-}
-
-ul li {
-  flex: 1;
-}
-
-ul li a {
-  display: block;
-  background: #A0D2EB;
-  color: #494D5F;
-  text-decoration: none;
-  padding: 15px 20px;
-  text-align: center;
-  border-radius: 12px;
-  font-size: 16px;
-  font-weight: 600;
-  transition: background 0.3s ease, transform 0.3s ease;
-  box-shadow: 0 4px 10px rgba(73, 77, 95, 0.15);
-}
-
-ul li a:hover {
-  background: #8458B3;
-  color: white;
-  transform: translateY(-4px);
-}
-
-/* Logout Button */
-a[href="logout.php"] {
-  display: block;
-  width: fit-content;
-  margin: 40px auto;
-  padding: 12px 20px;
-  background: #D0BDF4;
-  color: #494D5F;
-  text-decoration: none;
-  font-weight: 600;
-  border-radius: 10px;
-  box-shadow: 0 4px 10px rgba(73, 77, 95, 0.15);
-  transition: background 0.3s ease, transform 0.3s ease;
-}
-
-a[href="logout.php"]:hover {
-  background: #8458B3;
-  color: white;
-  transform: translateY(-3px);
-}
+@media (max-width: 640px) { .actions { grid-template-columns: 1fr; } }
